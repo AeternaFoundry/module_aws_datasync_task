@@ -77,5 +77,12 @@ resource "aws_datasync_task" "datasync_tasks" {
       s3_object_versioning = task_report_config.value.s3_object_versioning
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+    }
+  }
 }
 

@@ -49,6 +49,8 @@ Optional:
             - s3_bucket_arn (required)
             - subdirectory (optional)
         - s3_object_versioning (optional)
+    - timeouts (block):
+        - create (optional)
 EOT
 
   type = map(object({
@@ -104,6 +106,9 @@ EOT
         subdirectory           = optional(string)
       })
       s3_object_versioning = optional(string)
+    }))
+    timeouts = optional(object({
+      create = optional(string)
     }))
   }))
   validation {
